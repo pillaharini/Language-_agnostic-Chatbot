@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Language Agnostic Chatbot</title>
+    <link rel="stylesheet" href="admin-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-robot"></i>
+                    <span>Chatbot Admin</span>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <i class="fas fa-chart-line"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#knowledge-base" class="nav-item" data-section="knowledge-base">
+                    <i class="fas fa-database"></i>
+                    <span>Knowledge Base</span>
+                </a>
+                <a href="#unanswered" class="nav-item" data-section="unanswered">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Unanswered Queries</span>
+                    <span class="badge" id="unanswered-badge">0</span>
+                </a>
+                <a href="#training" class="nav-item" data-section="training">
+                    <i class="fas fa-brain"></i>
+                    <span>Training Logs</span>
+                </a>
+                <a href="#analytics" class="nav-item" data-section="analytics">
+                    <i class="fas fa-chart-bar"></i>
+                    <span>Analytics</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="content-header">
+                <h1 id="page-title">Dashboard</h1>
+                <div class="header-actions">
+                    <button class="btn btn-primary" id="add-kb-btn">
+                        <i class="fas fa-plus"></i> Add FAQ
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section" class="content-section active">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-conversations">0</h3>
+                            <p>Total Conversations</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-messages">0</h3>
+                            <p>Total Messages</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                            <i class="fas fa-question-circle"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-unanswered">0</h3>
+                            <p>Pending Queries</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="stat-kb">0</h3>
+                            <p>KB Entries</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Knowledge Base Section -->
+            <section id="knowledge-base-section" class="content-section">
+                <div class="section-header">
+                    <h2>Knowledge Base Management</h2>
+                    <button class="btn btn-primary" id="add-kb-modal-btn">
+                        <i class="fas fa-plus"></i> Add Entry
+                    </button>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Intent</th>
+                                <th>Question Variants</th>
+                                <th>Answer</th>
+                                <th>Language</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="kb-table-body">
+                            <tr>
+                                <td colspan="6" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Unanswered Queries Section -->
+            <section id="unanswered-section" class="content-section">
+                <div class="section-header">
+                    <h2>Unanswered Queries</h2>
+                    <button class="btn btn-secondary" id="refresh-unanswered-btn">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                <div class="queries-list" id="unanswered-queries-list">
+                    <div class="loading">Loading...</div>
+                </div>
+            </section>
+
+            <!-- Training Logs Section -->
+            <section id="training-section" class="content-section">
+                <div class="section-header">
+                    <h2>Training Logs</h2>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Version</th>
+                                <th>Trained On</th>
+                                <th>Data Size</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="training-table-body">
+                            <tr>
+                                <td colspan="4" class="loading">Loading...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics-section" class="content-section">
+                <div class="section-header">
+                    <h2>Analytics & Insights</h2>
+                    <button class="btn btn-secondary" id="refresh-analytics-btn">
+                        <i class="fas fa-sync"></i> Refresh
+                    </button>
+                </div>
+                
+                <div class="analytics-content">
+                    <!-- Overview Stats -->
+                    <div class="analytics-stats-grid">
+                        <div class="analytics-stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="analytics-conversations">0</h3>
+                                <p>Total Conversations</p>
+                            </div>
+                        </div>
+                        <div class="analytics-stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #10b981, #059669);">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="analytics-messages">0</h3>
+                                <p>Total Messages</p>
+                            </div>
+                        </div>
+                        <div class="analytics-stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #f59e0b, #d97706);">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="analytics-users">0</h3>
+                                <p>Total Users</p>
+                            </div>
+                        </div>
+                        <div class="analytics-stat-card">
+                            <div class="stat-icon" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="stat-info">
+                                <h3 id="analytics-accuracy">0%</h3>
+                                <p>Response Accuracy</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language Distribution -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-globe"></i> Language Distribution</h3>
+                        <div id="language-distribution" class="analytics-list">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Intents -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-brain"></i> Most Common Intents</h3>
+                        <div id="intent-distribution" class="analytics-list">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Top Unanswered Queries -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-question-circle"></i> Top Unanswered Queries</h3>
+                        <div id="top-unanswered" class="analytics-list">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+
+                    <!-- Daily Stats -->
+                    <div class="analytics-card">
+                        <h3><i class="fas fa-calendar"></i> Daily Message Count (Last 7 Days)</h3>
+                        <div id="daily-stats" class="analytics-list">
+                            <div class="loading">Loading...</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add/Edit KB Modal -->
+    <div id="kb-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modal-title">Add Knowledge Base Entry</h2>
+                <button class="modal-close" id="close-kb-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="kb-form">
+                    <input type="hidden" id="kb-id" value="">
+                    <div class="form-group">
+                        <label for="kb-intent">Intent *</label>
+                        <input type="text" id="kb-intent" required placeholder="e.g., fee_deadline">
+                    </div>
+                    <div class="form-group">
+                        <label for="kb-question-variants">Question Variants (one per line) *</label>
+                        <textarea id="kb-question-variants" rows="5" required placeholder="What is the fee deadline?&#10;Fee last date eppudu?&#10;शुल्क की अंतिम तिथि क्या है?"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="kb-answer">Answer *</label>
+                        <textarea id="kb-answer" rows="4" required placeholder="The fee payment deadline is September 30th, 2024."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="kb-language">Base Language</label>
+                        <select id="kb-language">
+                            <option value="en">English</option>
+                            <option value="hi">Hindi</option>
+                            <option value="te">Telugu</option>
+                            <option value="ta">Tamil</option>
+                            <option value="kn">Kannada</option>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-kb-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Train Query Modal -->
+    <div id="train-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Train from Unanswered Query</h2>
+                <button class="modal-close" id="close-train-modal">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="train-form">
+                    <input type="hidden" id="train-query-id" value="">
+                    <div class="form-group">
+                        <label>Original Query</label>
+                        <div class="query-display" id="train-original-query"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-intent">Intent *</label>
+                        <input type="text" id="train-intent" required placeholder="e.g., fee_deadline">
+                    </div>
+                    <div class="form-group">
+                        <label for="train-answer">Answer *</label>
+                        <textarea id="train-answer" rows="4" required placeholder="Provide the correct answer..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="train-variants">Question Variants (optional, one per line)</label>
+                        <textarea id="train-variants" rows="3" placeholder="Additional question variations..."></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancel-train-btn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Train Model</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
+
